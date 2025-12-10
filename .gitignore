@@ -1,0 +1,15 @@
+# Ignore Image Data
+
+image_testing/
+
+models/
+
+**/__pycache__/
+
+reports/
+
+TODO.md
+
+zbot/
+
+.zbot/

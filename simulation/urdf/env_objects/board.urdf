@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+
+<!-- Board object -->
+<robot name="dartboard">
+  <link name="board-target">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.57 0"/>
+      <geometry>
+        <cylinder length="0.025" radius="0.235"/>
+      </geometry>
+      <material name="base_blue">
+        <color rgba="0.2 0.2 1 1"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.57 0"/>
+      <geometry>
+        <cylinder length="0.025" radius="0.235"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyx="0" iyy="0" iyz="0" izx="0" izy="0" izz="0"/>
+    </inertial>
+
+   </link>
+</robot>

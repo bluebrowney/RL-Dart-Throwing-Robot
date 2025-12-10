@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+
+<!-- Dart -->
+
+<robot name="dart">
+  <link name="dart_body">
+
+
+    <!--Dart Body-->
+    <visual>
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <cylinder length="0.085" radius="0.004"/>
+      </geometry>
+      <material name="base_red">
+        <color rgba="1 0.2 0.2 1"/>
+      </material>
+    </visual>
+    
+    <!--Dart Tip-->
+    <visual>
+      <origin xyz="0 0 0.0425"/>
+      <geometry>
+        <mesh filename="meshes/dart_tip.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="base_black">
+        <color rgba="0.3 0.3 0.3 1"/>
+      </material>
+    </visual>
+
+    <!--Fin 1-->
+    <visual>
+      <origin xyz="0 0 -0.0525"/>
+      <geometry>
+        <box size="0.0275 0.001 0.04"/>
+      </geometry>
+      <material name="base_black"/>
+    </visual>
+
+    <!--Fin 2-->
+    <visual>
+      <origin xyz="0 0 -0.0525"/>
+      <geometry>
+        <box size="0.001 0.0275 0.04"/>
+      </geometry>
+      <material name="base_black"/>
+    </visual>
+
+    
+    <!--Body Collision-->
+    <collision>
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <cylinder length="0.092" radius="0.004"/>
+      </geometry>
+    </collision>
+    
+    <!-- Fin 1 Collision -->
+    <collision>
+      <origin xyz="0 0 -0.0525"/>
+      <geometry>
+        <box size="0.0275 0.001 0.04"/>
+      </geometry>
+    </collision>
+
+
+    <!-- Fin 2 Collision -->
+    <collision>
+      <origin xyz="0 0 -0.0525"/>
+      <geometry>
+        <box size="0.001 0.0275 0.04"/>
+      </geometry>
+    </collision>
+
+
+
+    <inertial>
+      <mass value="0.0103"/>
+      <inertia ixx="15" iyy="15" izz="8.24"
+        ixy="0" ixz="0" iyx="0"
+        iyz="0" izx="0" izy="0"/>
+      <origin xyz="0 0 0.0175"/>
+    </inertial>
+  </link>
+  <link name="dart_tip_collider">
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="0.0001"/>
+      <inertia ixx="1e-6" iyy="1e-6" izz="1e-6"/>
+    </inertial>
+
+    <collision>
+      <origin xyz="0 0 0.0545"/>
+      <geometry>
+        <sphere radius="0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="body_to_tip" type="fixed">
+    <parent link="dart_body"/>
+    <child link="dart_tip_collider"/>
+  </joint>
+</robot>
+
+
+
+
